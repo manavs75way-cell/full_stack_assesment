@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Force light mode to avoid dark system preference overriding text colors */
+    color-scheme: light;
+    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+    /* Global Variables */
+    --color-text: #1f2937;
+    /* gray-900 */
+    --color-bg: #f9fafb;
+    /* gray-50 */
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 min-h-screen antialiased;
+    margin: 0;
+  }
+
+  /* 
+   * Global Input Styles 
+   * Fixes visibility issues by enforcing white background and dark text 
+   */
+  input,
+  textarea,
+  select {
+    @apply bg-white text-gray-900 border border-gray-300 rounded-lg shadow-sm transition-all duration-200;
+
+    /* Explicitly set colors to override any user-agent or inherited dark mode styles */
+    background-color: #ffffff !important;
+    color: #333333 !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-gray-400;
+    color: #9ca3af !important;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    @apply ring-2 ring-indigo-500 border-indigo-500 outline-none shadow-md;
+    box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.1), 0 2px 4px -1px rgba(79, 70, 229, 0.06);
+  }
+}
+
+@layer components {
+
+  /* 
+   * Soft Modern Box Shadow for Form Containers
+   * Apply this class to your form wrappers 
+   */
+  .form-card {
+    @apply bg-white rounded-xl border border-gray-100;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  }
+
+  /* Apply to existing cards if they match generic patterns */
+  .bg-white.shadow-lg,
+  .bg-white.shadow-sm,
+  .shadow-md {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.025);
+  }
+}
